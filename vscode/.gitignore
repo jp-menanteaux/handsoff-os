@@ -1,0 +1,5 @@
+node_modules/
+dist/
+handsoff-os/
+*.vsix
+.vscode-test/

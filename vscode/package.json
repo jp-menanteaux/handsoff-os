@@ -1,0 +1,259 @@
+{
+  "name": "handsoff-os",
+  "displayName": "HandsOff OS",
+  "description": "O sistema operacional do seu negócio dentro do VS Code e do Antigravity. A memória da empresa, a identidade visual e as 17 skills do HandsOff OS rodando com o agente que você já paga: Claude Code, Codex (GPT) ou Antigravity.",
+  "version": "0.1.0",
+  "publisher": "handsofflab",
+  "author": {
+    "name": "HandsOff",
+    "url": "https://handsofflab.com.br"
+  },
+  "homepage": "https://handsofflab.com.br",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jp-menanteaux/handsoff-os.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/jp-menanteaux/handsoff-os/issues"
+  },
+  "icon": "media/icone.png",
+  "galleryBanner": {
+    "color": "#141413",
+    "theme": "dark"
+  },
+  "categories": [
+    "AI",
+    "Chat",
+    "Other"
+  ],
+  "keywords": [
+    "claude code",
+    "codex",
+    "antigravity",
+    "agente de ia",
+    "marketing"
+  ],
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "handsoff-os",
+          "title": "HandsOff OS",
+          "icon": "media/handsoff-os.svg"
+        }
+      ]
+    },
+    "views": {
+      "handsoff-os": [
+        {
+          "type": "webview",
+          "id": "handsoff-os.painel",
+          "name": "Painel",
+          "contextualTitle": "HandsOff OS",
+          "icon": "media/handsoff-os.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "handsoff-os.abrirPainel",
+        "title": "Abrir o painel",
+        "category": "HandsOff OS",
+        "icon": "$(home)"
+      },
+      {
+        "command": "handsoff-os.pedir",
+        "title": "Pedir algo ao HandsOff",
+        "category": "HandsOff OS",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "handsoff-os.rodarSkill",
+        "title": "Rodar uma skill",
+        "category": "HandsOff OS",
+        "icon": "$(play)"
+      },
+      {
+        "command": "handsoff-os.instalar",
+        "title": "Ligar o HandsOff OS nesta pasta",
+        "category": "HandsOff OS"
+      },
+      {
+        "command": "handsoff-os.recarregar",
+        "title": "Recarregar a memória",
+        "category": "HandsOff OS",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "handsoff-os.abrirMemoria",
+        "title": "Abrir os arquivos de memória",
+        "category": "HandsOff OS"
+      },
+      {
+        "command": "handsoff-os.escolherAgente",
+        "title": "Escolher o agente (Claude, GPT ou Antigravity)",
+        "category": "HandsOff OS",
+        "icon": "$(account)"
+      },
+      {
+        "command": "handsoff-os.entrar",
+        "title": "Entrar numa conta",
+        "category": "HandsOff OS"
+      },
+      {
+        "command": "handsoff-os.definirChave",
+        "title": "Guardar uma chave de API",
+        "category": "HandsOff OS"
+      },
+      {
+        "command": "handsoff-os.abrirConsole",
+        "title": "Abrir o console do HandsOff",
+        "category": "HandsOff OS",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "handsoff-os.cancelar",
+        "title": "Cancelar a execução atual",
+        "category": "HandsOff OS"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "handsoff-os.pedir",
+          "when": "view == handsoff-os.painel",
+          "group": "navigation@1"
+        },
+        {
+          "command": "handsoff-os.recarregar",
+          "when": "view == handsoff-os.painel",
+          "group": "navigation@2"
+        },
+        {
+          "command": "handsoff-os.abrirConsole",
+          "when": "view == handsoff-os.painel",
+          "group": "navigation@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HandsOff OS",
+      "properties": {
+        "handsoff-os.agente": {
+          "type": "string",
+          "enum": [
+            "claude",
+            "codex",
+            "antigravity"
+          ],
+          "enumDescriptions": [
+            "Claude Code, com a sua conta Claude (Pro, Max ou Team) ou uma chave da API da Anthropic.",
+            "Codex, com a sua conta do ChatGPT (Plus, Pro ou Business) ou uma chave da API da OpenAI.",
+            "Antigravity CLI, com a sua conta Google (Gemini, Claude e GPT-OSS pela cota do Antigravity)."
+          ],
+          "default": "claude",
+          "description": "Qual agente roda as skills do HandsOff OS."
+        },
+        "handsoff-os.modelos": {
+          "type": "object",
+          "default": {},
+          "description": "Modelo por agente, pelo id que o CLI aceita. Em branco usa o padrão do CLI.",
+          "properties": {
+            "claude": {
+              "type": "string"
+            },
+            "codex": {
+              "type": "string"
+            },
+            "antigravity": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "handsoff-os.permissoes": {
+          "type": "string",
+          "enum": [
+            "edicoes",
+            "tudo"
+          ],
+          "enumDescriptions": [
+            "O agente lê e edita arquivos da pasta sem perguntar. Comandos que vão além disso ficam bloqueados.",
+            "O agente roda qualquer comando sem perguntar. Use só em pastas que você confia."
+          ],
+          "default": "edicoes",
+          "description": "O que o agente pode fazer sem pedir confirmação quando roda pelo console do HandsOff."
+        },
+        "handsoff-os.abrirConsoleAoRodar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Abre o console do HandsOff ao lado do editor quando uma skill começa a rodar."
+        },
+        "handsoff-os.linhaDeStatus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra o negócio e o foco atual na barra de status."
+        },
+        "handsoff-os.caminhos": {
+          "type": "object",
+          "default": {},
+          "description": "Caminho completo de cada CLI, se ele não estiver no PATH.",
+          "properties": {
+            "claude": {
+              "type": "string"
+            },
+            "codex": {
+              "type": "string"
+            },
+            "antigravity": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "handsoff-os.pedir",
+        "key": "ctrl+alt+m",
+        "mac": "cmd+alt+m"
+      }
+    ]
+  },
+  "scripts": {
+    "preparar": "node scripts/preparar-plugin.mjs",
+    "build": "npm run preparar && node esbuild.mjs",
+    "build:producao": "npm run preparar && node esbuild.mjs --producao",
+    "watch": "node esbuild.mjs --watch",
+    "tipos": "tsc --noEmit -p . && tsc --noEmit -p webview",
+    "test": "vitest run",
+    "verificar": "npm run tipos && npm test",
+    "vscode:prepublish": "npm run build:producao",
+    "empacotar": "vsce package --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/vsce": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^0.560.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.0"
+  }
+}
