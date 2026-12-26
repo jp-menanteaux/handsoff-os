@@ -24,7 +24,7 @@ const noAr = async () => {
 };
 
 function acharInstalado() {
-  const lugares = [opt.pasta, process.env.handsoff-os_SCRAPER, path.join(os.homedir(), 'handsoff-os-scraper'),
+  const lugares = [opt.pasta, process.env.HANDSOFF_OS_SCRAPER, path.join(os.homedir(), 'handsoff-os-scraper'),
     path.join(process.cwd(), 'ferramentas', 'handsoff-os-scraper'), path.join(process.cwd(), 'ferramentas', 'google-maps-scraper')].filter(Boolean);
   return lugares.find(d => fs.existsSync(path.join(d, EXE))) || null;
 }
