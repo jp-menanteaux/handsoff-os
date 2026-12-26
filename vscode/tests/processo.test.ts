@@ -141,9 +141,9 @@ describe('rodar', () => {
 
   it('passa o env do spec por cima do env base', async () => {
     const r = await rodarCurto(
-      { comando: NODE, args: ['-e', 'console.log(process.env.handsoff-os_TESTE)'], env: { handsoff-os_TESTE: 'sim' } },
+      { comando: NODE, args: ['-e', 'console.log(process.env.HANDSOFF_OS_TESTE)'], env: { HANDSOFF_OS_TESTE: 'sim' } },
       5000,
-      { env: { ...process.env, handsoff-os_TESTE: 'nao' } },
+      { env: { ...process.env, HANDSOFF_OS_TESTE: 'nao' } },
     )
     expect(r).toMatchObject({ codigo: 0, stdout: 'sim' })
   })

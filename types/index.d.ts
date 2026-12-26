@@ -41,6 +41,6 @@ export type handsoffWorkspace = {
 
 declare module 'claude-code' {
   interface PluginState {
-    handsoff: { workspace: Shaped<handsoffWorkspace | null> }
+    'handsoff-os': { workspace: Shaped<handsoffWorkspace | null> }
   }
 }
