@@ -1,6 +1,6 @@
 # Identidade — Criador Solo
 
-> Identidade visual que rodou em cliente real do HandsOff OS — criador solo,
+> Exemplo de identidade visual — criador solo,
 > marca pessoal, audience-first. Adapta a tua em `identidade/design-guide.md`.
 
 ---

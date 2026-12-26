@@ -45,7 +45,7 @@ negócio.
 Abre o Claude Code em qualquer pasta e cola:
 
 ```
-/plugin install handsoff-os --marketplace jp-menanteaux/HandsOff OS
+/plugin install handsoff-os --marketplace jp-menanteaux/handsoff-os
 ```
 
 Ele pergunta se pode adicionar o marketplace (`y`) e em qual escopo.
@@ -56,12 +56,12 @@ dá pra mudar no `/config` quando quiser.
 Prefere o terminal? Dá no mesmo:
 
 ```bash
-claude plugin install handsoff-os --marketplace jp-menanteaux/HandsOff OS
+claude plugin install handsoff-os --marketplace jp-menanteaux/handsoff-os
 ```
 
 No app do Claude pra desktop, onde o `/plugin` não existe: clica no `+`
 do lado da caixa de texto, depois Plugins, Add marketplace com
-`jp-menanteaux/HandsOff OS`, e Add plugin.
+`jp-menanteaux/handsoff-os`, e Add plugin.
 
 Ainda não tem o Claude Code? É da Anthropic, instala pelo site
 ([code.claude.com](https://code.claude.com)), funciona no Mac, Windows e

@@ -10,7 +10,7 @@ export interface VsCodeApi {
 
 declare global {
   interface Window {
-    handsoff-os?: DadosIniciais
+    handsoff?: DadosIniciais
   }
   // Existe dentro do editor; no navegador (dev.html) é `undefined`.
   var acquireVsCodeApi: (() => VsCodeApi) | undefined

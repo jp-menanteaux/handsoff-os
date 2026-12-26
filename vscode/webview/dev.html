@@ -96,7 +96,7 @@
       ;(function () {
         var p = new URLSearchParams(location.search)
         var view = p.get('view') === 'console' ? 'console' : 'painel'
-        window.handsoff-os = { view: view, execucaoId: p.get('exec') || undefined }
+        window.handsoff = { view: view, execucaoId: p.get('exec') || undefined }
         var tema = p.get('tema')
         var classe = tema === 'claro' ? 'vscode-light' : tema === 'contraste' ? 'vscode-high-contrast' : 'vscode-dark'
         // O VS Code põe as variáveis --vscode-* no <html> e a classe do tema no <body>.
